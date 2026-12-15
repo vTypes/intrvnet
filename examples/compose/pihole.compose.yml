@@ -1,0 +1,20 @@
+# Pi-hole on a Debian/OpenMediaVault NAS, host networking.
+# Values come from .env (see .env.example). Never commit the real .env.
+#
+# Why host networking: Pi-hole sees each device's real mesh address,
+# so the query log is per device instead of one container address.
+services:
+  pihole:
+    image: pihole/pihole:latest   # pin a tested tag once it works
+    container_name: pihole
+    network_mode: host
+    environment:
+      TZ: ${TZ}
+      FTLCONF_webserver_api_password: ${PIHOLE_PW}
+      FTLCONF_webserver_port: '${ADMIN_PORT}'    # off port 80, which the NAS's own UI uses
+      FTLCONF_dns_listeningMode: 'all'           # answer queries arriving on the mesh interface
+      FTLCONF_dns_upstreams: '${UPSTREAMS}'
+      FTLCONF_database_maxDBdays: '30'           # cap query history
+    volumes:
+      - ${APPDATA}/pihole/etc-pihole:/etc/pihole   # on the SSD, not the parity-protected data disks
+    restart: unless-stopped

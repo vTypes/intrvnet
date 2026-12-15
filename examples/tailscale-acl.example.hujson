@@ -1,0 +1,61 @@
+{
+	// EXAMPLE ONLY. Host names, addresses and app ports are made up.
+	// Pattern: default-deny grants (anything not listed is blocked) plus tests
+	// that Tailscale runs on every save, rejecting edits that break them.
+
+	"hosts": {
+		"phone":       "100.64.0.11",
+		"tablet":      "100.64.0.12",
+		"agent-host":  "100.64.0.21", // low-trust: runs the AI agent
+		"workstation": "100.64.0.31", // GPU: LLM API and ML API, no built-in auth
+		"nas":         "100.64.0.41", // photos, documents, DNS filter
+	},
+
+	"grants": [
+		// Smart-glasses app on the phone -> agent relay (TLS, published inside the mesh only)
+		{"src": ["phone"], "dst": ["agent-host"], "ip": ["tcp:10443"]},
+
+		// GPU APIs: only the hosts that call them
+		{"src": ["agent-host", "nas"], "dst": ["workstation"], "ip": ["tcp:10030"]}, // LLM API
+		{"src": ["nas"],               "dst": ["workstation"], "ip": ["tcp:10040"]}, // ML API
+
+		// DNS filter on the NAS for every client
+		{"src": ["phone", "tablet", "agent-host", "workstation"], "dst": ["nas"], "ip": ["tcp:53", "udp:53"]},
+
+		// Photo and document apps
+		{"src": ["phone", "tablet", "agent-host", "workstation"], "dst": ["nas"], "ip": ["tcp:10010", "tcp:10020"]},
+
+		// NAS administration from the workstation only (SSH is key-only on the NAS)
+		{"src": ["workstation"], "dst": ["nas"], "ip": ["tcp:22", "tcp:10080"]},
+
+		// Ping between own devices, for troubleshooting
+		{
+			"src": ["phone", "tablet", "agent-host", "workstation", "nas"],
+			"dst": ["phone", "tablet", "agent-host", "workstation", "nas"],
+			"ip":  ["icmp:*"],
+		},
+	],
+
+	"tests": [
+		{
+			"src":    "phone",
+			"accept": ["agent-host:10443", "nas:53", "nas:10010", "nas:10020"],
+			"deny":   ["workstation:10030", "workstation:10040", "nas:22"],
+		},
+		{
+			"src":    "agent-host",
+			"accept": ["workstation:10030", "nas:53"],
+			"deny":   ["workstation:10040", "nas:22", "nas:10080"],
+		},
+		{
+			"src":    "nas",
+			"accept": ["workstation:10030", "workstation:10040"],
+			"deny":   ["agent-host:10443", "phone:22"],
+		},
+		{
+			"src":    "workstation",
+			"accept": ["nas:22", "nas:53", "nas:10010"],
+			"deny":   ["agent-host:10443", "workstation:10040"],
+		},
+	],
+}
