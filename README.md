@@ -2,9 +2,9 @@
 
 **Privacy-first · Open-source-first · Zero-trust homelab** for self-hosted AI agents, local LLMs, ML-powered photo, video & document management, + network-wide DNS filtering. Designed to be modular, recoverable, future-proofed for growth, & network-hardened for peace of mind. 
 
-Imagine a digital farmer, tending to their own garden, working towards greener pastures :)
+Imagine a digital farmer, tending to their own garden; working towards greener pastures :)
 
-> **This is the public write-up.** Hostnames, addresses, real ports, software versions, schedules and account details are left out on purpose. Every example in this repo uses placeholders or made-up values.
+> **This is the public write-up.** Hostnames, addresses, real ports, software versions, schedules and account details are left out intentionally. Every example in this repo uses placeholders or made-up values.
 
 ## At a glance
 
