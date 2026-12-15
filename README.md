@@ -1,6 +1,6 @@
 # intrvnet
 
-**A privacy-first, open-source-first, zero-trust homelab** for self-hosted AI agents, local LLM inference, ML-powered photo and document management, and network-wide DNS filtering.
+**A privacy-first, open-source-first, zero-trust homelab** for self-hosted AI agents, local LLM inference, ML-powered photo & document management, and network-wide DNS filtering.
 
 > **This is the public write-up.** Hostnames, addresses, real ports, software versions, schedules and account details are left out on purpose. Every example in this repo uses placeholders or made-up values.
 
@@ -89,7 +89,7 @@ scripts/
 
 ## What's intentionally not here
 
-Real hostnames, IP addresses, subnets, ports, software versions, schedules, usernames, keys, tokens, account links and the private runbooks. The patterns are public; the map of my network isn't.
+Real hostnames, IP addresses, subnets, ports, software versions, schedules, usernames, keys, tokens, account links and the private runbooks. The patterns are public; the map of my network isn't ;*
 
 ## License
 
