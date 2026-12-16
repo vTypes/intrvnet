@@ -51,8 +51,8 @@ flowchart LR
 | Key-only SSH, root login disabled | NAS | Password guessing; direct root access |
 | NAS ignores mesh DNS and keeps its own upstream resolvers | NAS | The DNS filter going down and taking the NAS's own recovery tools with it |
 | VPN-only egress via a gateway container sharing its network namespace; kill switch and leak test verified | NAS | A container's traffic leaving outside the tunnel |
-| SnapRAID parity, nightly sync + scrub; nightly database/app backups | NAS | Single-disk loss; silent corruption; losing app databases |
-| UPS with graceful shutdown | NAS, agent host | Unclean shutdowns during power cuts |
+| SnapRAID parity, nightly sync with scheduled scrubs; nightly database/app backups | NAS | Single-disk loss; silent corruption; losing app databases |
+| UPS-backed power | NAS, agent host | Brief outages and brownouts |
 | Offline break-glass guide and read-only health reports | All hosts | Being unable to recover when the internet or an AI assistant is down |
 
 ## Data flows

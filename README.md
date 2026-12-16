@@ -12,7 +12,7 @@ Imagine a digital farmer tending to their own garden; working towards greener pa
 - **Default-deny access.** Mesh ACLs allow specific device → port pairs and nothing else, and automated policy tests reject any edit that breaks an expected allow or deny.
 - **Defense in depth.** Every service without its own login is also allowlisted per IP in the host firewall, so a mesh policy mistake doesn't open it.
 - **Local AI, private data.** LLMs and photo/document machine learning run on my own GPU. No cloud AI sits in the data path.
-- **Recoverable by design.** Parity-protected storage, nightly backups, UPS-backed graceful shutdown, and an offline break-glass guide for every host.
+- **Recoverable by design.** Parity-protected storage, nightly backups, UPS-backed power, and an offline break-glass guide for every host.
 - **Disciplined changes.** Every change follows a runbook: read-only prechecks, backup, one change, verification, rollback.
 
 ## Architecture
@@ -45,7 +45,7 @@ More detail, including trust zones and the reasoning behind each decision: [`doc
 | Storage | Debian Linux, OpenMediaVault, mergerfs, SnapRAID parity, SMART monitoring |
 | Applications | Docker / Docker Compose, Immich, Paperless-ngx + paperless-gpt, Jellyfin (in progress) |
 | AI | LM Studio (local LLM inference), Immich machine learning on CUDA (Docker on WSL2), OpenClaw agent + OcuClaw for Even G2 smart glasses |
-| Resilience | UPS with graceful shutdown, nightly database and app backups, nightly SnapRAID sync + scrub |
+| Resilience | UPS-backed power, nightly database and app backups, nightly SnapRAID sync with scheduled scrubs |
 | Operations | Markdown runbooks, read-only health-report scripts, Git for configuration history |
 
 ## Design principles
@@ -64,11 +64,14 @@ Every change is written up as a phase before anything runs: goal, dependencies, 
 - [DNS filtering for a whole mesh with Pi-hole](docs/runbooks/pihole-dns-filtering.md)
 - [Per-IP Windows Firewall allowlists for unauthenticated local APIs](docs/runbooks/windows-firewall-allowlist.md)
 
+More: [`docs/lessons-learned.md`](docs/lessons-learned.md) covers mistakes and what changed because of them.
+
 ## Roadmap
 
 - [ ] Migrate the agent host to a Mac mini M6 (24 GB) with a rehearsed cutover, rollback and a 7-day soak
 - [ ] Sandboxed, least-privilege AI agent team
 - [ ] Pi-hole high availability: a second resolver kept in sync with Nebula Sync
+- [ ] Automated graceful shutdown on power loss: UPS signalling to every host, tested with a deliberate power-cut drill
 - [ ] Offsite restic backups (encrypted, append-only, over the mesh) plus a cold-storage copy
 - [ ] Self-hosted mesh control plane (Headscale or NetBird) with my own DNS and TLS certificates
 - [ ] Jellyfin with Intel Quick Sync hardware transcoding
