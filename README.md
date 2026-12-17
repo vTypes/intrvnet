@@ -17,23 +17,7 @@ Imagine a digital farmer tending to their own garden; working towards greener pa
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph upstream["Untrusted upstream: internet + a network I don't control"]
-    inet(("Internet"))
-  end
-  clients["Phone + Even G2 smart glasses + ring<br/>Tablet"]
-  subgraph mesh["WireGuard mesh (Tailscale) · default-deny ACLs"]
-    agent["Agent host · Mac mini<br/>OpenClaw agent + OcuClaw<br/>low-trust: no personal data"]
-    gpu["GPU workstation · RTX 5080<br/>LM Studio (local LLMs)<br/>Immich ML on CUDA"]
-    nas["NAS · Debian + OpenMediaVault<br/>Immich · Paperless-ngx · Pi-hole<br/>mergerfs + SnapRAID"]
-  end
-  clients -->|"WireGuard"| agent
-  clients -->|"WireGuard"| nas
-  agent -->|"LLM API calls"| gpu
-  nas -->|"ML + LLM jobs, direct 5GbE cable"| gpu
-  mesh -.->|"outbound only"| inet
-```
+![intrvnet architecture: untrusted upstream, WireGuard mesh with agent host, GPU workstation and NAS, roaming clients, how changes are run, and the roadmap](docs/images/intrvnet-architecture.png)
 
 More detail, including trust zones and the reasoning behind each decision: [`docs/architecture.md`](docs/architecture.md).
 
