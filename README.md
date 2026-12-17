@@ -1,5 +1,7 @@
 # intrvnet 
 
+[![ci](https://github.com/vTypes/intrvnet/actions/workflows/ci.yml/badge.svg)](https://github.com/vTypes/intrvnet/actions/workflows/ci.yml)
+
 **Privacy-first · Open-source-first · Zero-trust homelab** for self-hosted AI agents, local LLMs, ML-powered photo, video & document management, + network-wide DNS filtering. Designed to be modular, recoverable, future-proofed for growth, & network-hardened for peace of mind. 
 
 Imagine a digital farmer tending to their own garden; working towards greener pastures :)
