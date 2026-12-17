@@ -43,7 +43,7 @@ More detail, including trust zones and the reasoning behind each decision: [`doc
 
 ## How changes are made
 
-Every change is written up as a phase before anything runs: goal, dependencies, blast radius, read-only prechecks, steps (one command each), verification, rollback, and what's still unverified. See [`docs/runbook-template.md`](docs/runbook-template.md) and two worked examples:
+Every change is written up as a phase before anything runs: goal, dependencies, blast radius, read-only prechecks, steps (one command each), verification, rollback, and what's still unverified. See the [runbook template](docs/runbook-template.md) (pack structure, evidence tags, decision register, phase format, checklists and an example migration plan) and two worked examples:
 
 - [DNS filtering for a whole mesh with Pi-hole](docs/runbooks/pihole-dns-filtering.md)
 - [Per-IP Windows Firewall allowlists for unauthenticated local APIs](docs/runbooks/windows-firewall-allowlist.md)
@@ -66,7 +66,7 @@ More: [`docs/lessons-learned.md`](docs/lessons-learned.md) covers mistakes and w
 ```text
 docs/
   architecture.md            trust zones, controls, design decisions
-  runbook-template.md        the phase format every change follows
+  runbook-template.md        the runbook format every change follows
   runbooks/                  worked examples with placeholders
 examples/
   tailscale-acl.example.hujson     default-deny grants + tests (made-up hosts)
