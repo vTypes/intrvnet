@@ -41,7 +41,7 @@ More detail, including trust zones and the reasoning behind each decision: [`doc
 3. **Defense in depth.** Two independent gates (mesh ACLs and host firewall) in front of every service that lacks its own authentication.
 4. **Least privilege for AI agents.** The agent host runs third-party plugin code, so it's treated as low-trust: no personal data, no shell access to the NAS. The NAS runs no agents.
 5. **Open source and privacy by default.** Open-source software where a good option exists; data stays on hardware I own.
-6. **Recoverability before cleverness.** Every change has a rollback, and the recovery guide works without the internet or an AI assistant.
+6. **Recoverability > cleverness.** Every change has a rollback, and the recovery guide works without the internet or an AI assistant. (but it's good to be clever too :))
 
 ## How changes are made
 
