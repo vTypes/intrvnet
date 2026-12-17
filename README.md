@@ -56,9 +56,12 @@ More: [`docs/lessons-learned.md`](docs/lessons-learned.md) covers mistakes and w
 
 - [ ] Migrate the agent host to a Mac mini M6 (24 GB) with a rehearsed cutover, rollback and a 7-day soak
 - [ ] Sandboxed, least-privilege AI agent team
+- [ ] Monitoring: Uptime Kuma checks on every service, with push alerts to my phone
+- [ ] Single sign-on (Authentik or Authelia) in front of the self-hosted web apps
 - [ ] Pi-hole high availability: a second resolver kept in sync with Nebula Sync
 - [ ] Automated graceful shutdown on power loss: UPS signalling to every host, tested with a deliberate power-cut drill
 - [ ] Offsite restic backups (encrypted, append-only, over the mesh) plus a cold-storage copy
+- [ ] Scheduled restore drills: timed test restores with written RPO and RTO targets
 - [ ] Self-hosted mesh control plane (Headscale or NetBird) with my own DNS and TLS certificates
 - [ ] Jellyfin with Intel Quick Sync hardware transcoding
 - [ ] Wake-on-LAN so the GPU workstation sleeps when idle

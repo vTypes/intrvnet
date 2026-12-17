@@ -53,7 +53,7 @@ flowchart LR
 | VPN-only egress via a gateway container sharing its network namespace; kill switch and leak test verified | NAS | A container's traffic leaving outside the tunnel |
 | SnapRAID parity, nightly sync with scheduled scrubs; nightly database/app backups | NAS | Single-disk loss; silent corruption; losing app databases |
 | UPS-backed power | NAS, agent host | Brief outages and brownouts |
-| Offline break-glass guide and read-only health reports | All hosts | Being unable to recover when the internet or an AI assistant is down |
+| Offline break-glass guide and read-only health reports | All hosts | Being unable to recover when the internet is down |
 
 ## Data flows
 
